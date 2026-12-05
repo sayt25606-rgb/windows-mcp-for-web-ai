@@ -34,6 +34,8 @@ def _detect_tailscale_url() -> str | None:
             ["tailscale", "status", "--json"],
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             timeout=5,
             check=False,
         )
