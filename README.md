@@ -56,7 +56,7 @@ Alternatively, double-click **`setup.bat`** from File Explorer (pass `--non-inte
 2. Creation of `%USERPROFILE%\.windows-mcp\config.toml` (`transport = "streamable-http"`, `stateless_http = true`, and a random `auth_key`)
 3. Tailscale URL detection and generation of `oauth_config.json` and `oauth_state.json`
 
-When complete, it prints your **Public MCP URL**, **OAuth Client ID**, **OAuth Client Secret**, and **Approval Password** (if auto-generated).
+When complete, it prints your **Public MCP URL**, **OAuth Client ID**, **OAuth Client Secret**, and an auto-generated **Approval Password**.
 
 > [!CAUTION]
 > `oauth_config.json`, `oauth_state.json`, and `oauth_proxy.log` contain secrets and token state. They are listed in `.gitignore`—never commit or share them.

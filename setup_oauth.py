@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import getpass
 import json
 import secrets
 import subprocess
@@ -101,24 +100,9 @@ def _read_upstream_settings(
     return upstream_url, str(auth_key)
 
 
-def _prompt_password() -> tuple[str, bool]:
-    while True:
-        pw1 = getpass.getpass("Enter new OAuth approval password (leave empty to auto-generate): ")
-        if not pw1:
-            return secrets.token_urlsafe(16), True
-        if len(pw1) < 10:
-            print("Password must be at least 10 characters.")
-            continue
-        pw2 = getpass.getpass("Confirm password: ")
-        if pw1 != pw2:
-            print("Passwords do not match. Try again.")
-            continue
-        return pw1, False
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(description="Initialize or rotate OAuth proxy config.")
-    parser.add_argument("--non-interactive", action="store_true", help="Auto-generate all secrets without prompting.")
+    parser.add_argument("--non-interactive", action="store_true", help="Skip all prompts (requires detectable Tailscale URL or --public-url).")
     parser.add_argument("--public-url", default=None, help="Public HTTPS base URL (e.g. https://your-pc.tailxxxx.ts.net).")
     parser.add_argument("--upstream-url", default=None, help="Local Windows-MCP URL (default: http://127.0.0.1:<port> from config.toml).")
     parser.add_argument("--upstream-auth-key", default=None, help="Static Bearer key for local Windows-MCP.")
@@ -139,11 +123,7 @@ def main() -> None:
         client_id = f"wmcp_{secrets.token_urlsafe(12)}"
         client_secret = secrets.token_urlsafe(32)
 
-    if args.non_interactive:
-        raw_password = secrets.token_urlsafe(16)
-        auto_generated_pw = True
-    else:
-        raw_password, auto_generated_pw = _prompt_password()
+    raw_password = secrets.token_urlsafe(16)
 
     config = {
         "public_base_url": public_base_url,
@@ -164,10 +144,7 @@ def main() -> None:
     print(f"Public MCP URL:      {config['public_base_url']}/mcp")
     print(f"OAuth Client ID:     {client_id}")
     print(f"OAuth Client Secret: {client_secret}")
-    if auto_generated_pw:
-        print(f"Approval Password:   {raw_password}")
-    else:
-        print("Approval Password:   (the password you entered)")
+    print(f"Approval Password:   {raw_password}")
     print("Keep these credentials secret. Existing tokens were invalidated.")
 
 
