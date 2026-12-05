@@ -1,0 +1,12 @@
+[project]
+name = "windows-mcp-for-web-ai"
+version = "0.1.0"
+description = "OAuth 2.1 + PKCE reverse proxy and Tailscale Funnel launcher for connecting CursorTouch/Windows-MCP to Web AI clients"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "httpx>=0.28.0",
+    "python-multipart>=0.0.20",
+    "uvicorn>=0.34.0",
+]
